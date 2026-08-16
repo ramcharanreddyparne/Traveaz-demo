@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traveaz Demo</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--ink:#29251f;--muted:#746c60;--paper:#f7f1e6;--card:#fffaf1;--line:#ded1bd;--olive:#566044;--terracotta:#a86143;--gold:#b08a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#6d5a42 0.5px,transparent .6px);background-size:8px 8px}
+header{height:82px;background:rgba(255,250,241,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;gap:26px;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px rgba(62,46,28,.05)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:700;letter-spacing:-.5px}.logo small{font-family:"DM Sans";font-size:11px;color:var(--muted);font-weight:500;margin-left:7px;letter-spacing:.5px}
+.mode{margin-left:auto;background:#eee5d7;padding:4px;border-radius:28px;border:1px solid #e0d3c0}.mode button{border:0;background:transparent;padding:10px 18px;border-radius:23px;font-weight:700;color:#766d61;cursor:pointer;font-family:"DM Sans"}.mode .active{background:var(--olive);color:#fffaf1;box-shadow:0 3px 10px rgba(52,58,35,.2)}
+main{max-width:1160px;margin:auto;padding:40px 22px 85px}
+.hero{text-align:center;padding:22px 0 8px}.eyebrow{font-size:11px;color:var(--terracotta);font-weight:800;letter-spacing:2px}.hero h1{font-family:"Cormorant Garamond",serif;font-size:54px;line-height:.98;margin:13px auto 12px;max-width:800px;font-weight:700}.hero p{color:var(--muted);max-width:690px;margin:0 auto 25px;line-height:1.7;font-size:15px}
+.search{max-width:760px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px;display:flex;box-shadow:0 10px 30px rgba(74,55,31,.08)}.search input{flex:1;border:0;outline:0;padding:13px;background:transparent;font-family:"DM Sans";font-size:14px;color:var(--ink)}.primary{border:0;border-radius:4px;background:var(--terracotta);color:#fffaf1;padding:12px 21px;font-weight:800;cursor:pointer}
+.section{margin-top:39px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px;border-bottom:1px solid var(--line);padding-bottom:10px}.head h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:29px}.muted{font-size:12px;color:var(--muted);letter-spacing:.2px}
+.choices{display:flex;gap:9px;overflow:auto;padding:2px 0 5px}.choice{background:transparent;border:1px solid #d4c6b2;color:#5d554a;padding:10px 14px;border-radius:3px;white-space:nowrap;cursor:pointer;font-family:"DM Sans"}.choice:hover{background:#eee4d5;border-color:#a89982}
+.map{height:245px;background:#ded7c8;border:1px solid #cbbca7;border-radius:4px;position:relative;overflow:hidden;background-image:linear-gradient(35deg,transparent 48%,rgba(255,250,241,.75) 49%,rgba(255,250,241,.75) 51%,transparent 52%),linear-gradient(115deg,transparent 48%,rgba(255,250,241,.7) 49%,rgba(255,250,241,.7) 51%,transparent 52%);background-size:170px 110px}
+.road{position:absolute;width:125%;height:7px;background:#f9f2e5;left:-10%;top:43%;transform:rotate(18deg)}.road.r2{top:68%;transform:rotate(-27deg)}.road.r3{top:18%;transform:rotate(72deg)}
+.pin{position:absolute;width:40px;height:40px;background:var(--olive);color:#fffaf1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 6px 14px rgba(54,58,37,.3)}.pin span{transform:rotate(45deg)}.p1{left:19%;top:32%}.p2{left:51%;top:52%;background:var(--terracotta)}.p3{left:76%;top:24%;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.place{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 8px 22px rgba(74,55,31,.06)}.pic{height:115px;background:linear-gradient(135deg,#cfc4b0,#9b8c76);display:grid;place-items:center;font-size:36px;filter:saturate(.72)}.body{padding:15px}.body b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block;margin-bottom:4px}.body small{color:var(--muted)}.tag{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:2px;background:#ece3d5;color:#665844;font-size:10px;font-weight:800}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:23px;min-height:190px;box-shadow:0 8px 22px rgba(74,55,31,.05)}.feature .icon{font-size:29px}.feature h3{font-family:"Cormorant Garamond",serif;font-size:24px;margin:12px 0 7px}.feature p{color:var(--muted);font-size:13px;line-height:1.7}.link{color:var(--terracotta);font-size:12px;font-weight:800;letter-spacing:.3px}
+.ai{position:fixed;right:23px;bottom:23px;width:62px;height:62px;border:1px solid #d7c8b2;border-radius:50%;background:var(--olive);color:#fffaf1;font-size:24px;box-shadow:0 10px 25px rgba(55,60,39,.25);cursor:pointer;z-index:7}
+.modal{display:none;position:fixed;inset:0;background:rgba(39,31,22,.62);z-index:10;align-items:flex-end;justify-content:center}.modal.open{display:flex}.chat{width:min(620px,100%);height:min(690px,93vh);background:var(--paper);border:1px solid var(--line);border-radius:7px 7px 0 0;display:flex;flex-direction:column}.chathead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.close{border:0;background:#e9dfd1;border-radius:50%;width:34px;height:34px}.messages{flex:1;overflow:auto;padding:18px;background:#eee7dc}.msg{max-width:83%;padding:12px 14px;border-radius:4px;margin:8px 0;font-size:14px;line-height:1.55}.bot{background:var(--card);border:1px solid var(--line)}.user{background:var(--olive);color:#fffaf1;margin-left:auto}.quick{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:7px;flex-wrap:wrap}.quick button{border:1px solid #d4c6b2;background:transparent;border-radius:3px;padding:8px 10px;font-size:12px;color:var(--ink)}.input{display:flex;gap:7px;padding:13px 16px}.input input{flex:1;border:1px solid var(--line);border-radius:4px;padding:12px;outline:0;background:var(--card)}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}.hero h1{font-size:43px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.logo small{display:none}.hero h1{font-size:38px}}
+</style>
+
+</head>
+<body>
+<header>
+<div class="logo">Traveaz <small>AI Travel Companion</small></div>
+<div class="mode"><button id="local" class="active" onclick="setMode('local')">🏠 Local Mode</button><button id="travel" onclick="setMode('travel')">✈️ Travel Mode</button></div>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow" id="eyebrow">LOCAL MODE • DISCOVER WHAT YOU DON'T KNOW</div>
+<h1 id="title">Explore your own city like a new place.</h1>
+<p id="desc">Find hidden gems, food, photography spots, nature, hangouts and local experiences near you.</p>
+<div style="font-family:'Cormorant Garamond',serif;color:#8a7658;font-size:17px;margin:0 0 16px">A thoughtful guide to places, people &amp; stories</div><div class="search"><input id="search" placeholder="Search nearby places or ask Traveaz AI..."><button class="primary" onclick="doSearch()">Search</button></div>
+</section>
+
+<section class="section">
+<div class="head"><h2>Explore by interest</h2><span class="muted">More ways to experience a place</span></div>
+<div class="choices" id="choices"></div>
+</section>
+
+<section class="section">
+<div class="head"><h2>🗺️ Explore Map</h2><span class="muted" id="mapText">Nearby discoveries</span></div>
+<div class="map"><div class="road"></div><div class="road r2"></div><div class="road r3"></div><div class="pin p1"><span>📍</span></div><div class="pin p2"><span>💎</span></div><div class="pin p3"><span>🍴</span></div></div>
+</section>
+
+<section class="section">
+<div class="head"><h2 id="nearTitle">📍 Explore Near Me</h2><span class="muted">AI-selected places</span></div>
+<div class="grid" id="places"></div>
+</section>
+
+<section class="section">
+<div class="head"><h2>✨ Your Personalized</h2><span class="muted">Based on your choices</span></div>
+<div class="three">
+<div class="feature"><div class="icon">📅</div><h3>AI Trip Planner</h3><p>Give your time, budget and interests. Traveaz builds a practical itinerary and route.</p><span class="link">Build my trip →</span></div>
+<div class="feature"><div class="icon">🤖</div><h3>AI Local Guide</h3><p>Ask naturally about places, food, culture, history, routes or what to do next.</p><span class="link">Chat with AI →</span></div>
+<div class="feature"><div class="icon">🎯</div><h3>Travel Recommendations</h3><p id="recText">Personalized places based on your location, interests, time and budget.</p><span class="link">Show recommendations →</span></div>
+</div>
+</section>
+</main>
+
+<button class="ai" onclick="openChat()">🤖</button>
+<div class="modal" id="modal" onclick="if(event.target===this)closeChat()"><div class="chat">
+<div class="chathead"><div><b>🤖 Traveaz AI</b><div class="muted">Your personalized digital guide</div></div><button class="close" onclick="closeChat()">✕</button></div>
+<div class="messages" id="messages"><div class="msg bot">Hi! 👋 I'm your Traveaz AI guide.</div><div class="msg bot" id="welcome">Tell me what you want to experience, your time and budget — I'll help you discover it.</div></div>
+<div class="quick" id="quick"></div>
+<div class="input"><input id="chatInput" placeholder="Ask Traveaz anything..." onkeydown="if(event.key==='Enter')send()"><button class="primary" onclick="send()">Send</button></div>
+</div></div>
+
+<script>
+let mode='local';
+const localChoices=['💎 Hidden Gems','📸 Photography','🍴 Food','☕ Cafés','🌿 Nature','🎉 Hangouts','🛍️ Shopping','🎪 Local Events','🎲 Surprise Me'];
+const travelChoices=['🏛️ Heritage','🛕 Culture & Traditions','📖 History & Stories','🍛 Authentic Local Food','🎭 Cultural Experiences','💎 Hidden Gems','📸 Photography','☕ Cafés','🌿 Nature','🎉 Local Hangouts','🛍️ Traditional Markets','🎪 Festivals & Events'];
+const localPlaces=[['🌅','Sunset Viewpoint','4.2 km • Free','Hidden Gem 92'],['☕','Local Brew Café','2.1 km • ₹250 for two','Food'],['🌳','Lakeside Walk','5.7 km • Peaceful','Nature'],['🎉','Rooftop Hangout','3.4 km • ₹300','Hangout']];
+const travelPlaces=[['🏛️','Heritage Fort','3.8 km • 2 hr','History'],['🛕','Traditional Temple','5.1 km • Cultural','Tradition'],['🍛','Authentic Local Food','2.4 km • ₹350','Local Food'],['🛍️','Traditional Market','4.7 km • 1.5 hr','Culture']];
+function render(){
+let arr=mode==='local'?localChoices:travelChoices;
+document.getElementById('choices').innerHTML=arr.map(x=>`<button class="choice" onclick="choice('${x.replace(/'/g,"")}')">${x}</button>`).join('');
+let p=mode==='local'?localPlaces:travelPlaces;
+document.getElementById('places').innerHTML=p.map(x=>`<div class="place"><div class="pic">${x[0]}</div><div class="body"><b>${x[1]}</b><small>${x[2]}</small><span class="tag">${x[3]}</span></div></div>`).join('');
+document.getElementById('quick').innerHTML=(mode==='local'?['💎 Hidden gems near me','🎲 Surprise me','🍴 Find local food']:['🏛️ Show cultural places','🍛 Authentic food','📅 Plan my cultural trip']).map(x=>`<button onclick="ask('${x}')">${x}</button>`).join('');
+}
+function setMode(m){
+mode=m;document.getElementById('local').classList.toggle('active',m==='local');document.getElementById('travel').classList.toggle('active',m==='travel');
+if(m==='local'){document.getElementById('eyebrow').textContent="LOCAL MODE • DISCOVER WHAT YOU DON'T KNOW";document.getElementById('title').textContent='Explore your own city like a new place.';document.getElementById('desc').textContent='Find hidden gems, food, photography spots, nature, hangouts and local experiences near you.';document.getElementById('search').placeholder='Search nearby places or ask Traveaz AI...';document.getElementById('nearTitle').textContent='📍 Explore Near Me';document.getElementById('mapText').textContent='Nearby discoveries';document.getElementById('recText').textContent='Personalized places based on your location, interests, time and budget.'}else{document.getElementById('eyebrow').textContent='TRAVEL MODE • UNDERSTAND + EXPERIENCE THE DESTINATION';document.getElementById('title').textContent='Experience the culture behind every destination.';document.getElementById('desc').textContent='Discover heritage, traditions, authentic food, local stories, hidden gems and everyday experiences — all with your AI guide.';document.getElementById('search').placeholder='Search a destination or ask: plan my cultural trip...';document.getElementById('nearTitle').textContent='📍 Explore the Destination';document.getElementById('mapText').textContent='Cultural + local experiences';document.getElementById('recText').textContent='Recommendations that combine attractions, culture, traditions, local food and hidden experiences.'}render()}
+function choice(x){openChat();add(x,'user');setTimeout(()=>add(mode==='local'?'I’ll find nearby experiences matching that interest.':'I’ll combine that experience with cultural, traditional and local options in the destination.','bot'),350)}
+function doSearch(){let q=document.getElementById('search').value.trim()||'Find interesting places';openChat();add(q,'user');setTimeout(()=>add(mode==='local'?'I’ll personalize nearby recommendations using your interests, distance, time and budget.':'I’ll personalize the destination using attractions, culture, traditions, food, hidden gems, time and budget.','bot'),350)}
+function openChat(){document.getElementById('modal').classList.add('open');document.getElementById('chatInput').focus()}function closeChat(){document.getElementById('modal').classList.remove('open')}
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;document.getElementById('messages').appendChild(d);document.getElementById('messages').scrollTop=99999}
+function ask(t){document.getElementById('chatInput').value=t;send()}
+function send(){let i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;add(t,'user');i.value='';setTimeout(()=>add(mode==='local'?'Got it. I’ll find nearby options and can build a route for you.':'Got it. I’ll help you understand and experience the destination — including culture, traditions, food, heritage and local experiences.','bot'),350)}
+render();
+</script>
+</body>
+</html>
